@@ -1,5 +1,7 @@
 # GaussianSplatViewer technical guide
 
+From a source checkout, run `python3 tools/package.py` at the repository root to build the installation ZIP. The release ZIP already contains the compiled viewer.
+
 The initial importer may supply a `viewpoints` array when using the URL ingester. Each view has `position`, `forward`, `up` (three finite numbers each), `distance`, `fov`, and an optional `label`. Without saved viewpoints the viewer frames the model bounds. A human-facing viewpoint editor is planned.
 
 ## Supported input
@@ -11,7 +13,7 @@ Model files must be served from the same origin as the viewer. A remote URL is a
 ## Verification
 
 ```sh
-php tests/header.php
+php tools/tests/header.php
 ```
 
 The checks cover a valid Gaussian file, an ordinary point cloud, a truncated Gaussian payload and a non-PLY file. For browser acceptance, check loading, viewpoint selection, orbit/pan/zoom, reset, fullscreen, keyboard help, a denied/missing file, and a browser without WebGL2.
@@ -24,7 +26,7 @@ Maintain original capture datasets and training projects in managed research sto
 
 ## License and dependencies
 
-Module code is MIT licensed. Spark and Three.js are MIT licensed; their license notices are preserved in `asset/vendor/`. `vendor-manifest.json` records dependency origins, versions and checksums.
+Module code is MIT licensed. Spark and Three.js are MIT licensed; their license notices are preserved in `asset/vendor/`. `config/vendor-manifest.json` records dependency origins, versions and checksums.
 
 ## Deployment and rollback
 
@@ -34,7 +36,7 @@ To roll back, pause writes and restore the matched database and module snapshot.
 
 ## Checks
 
-Run each PHP file under tests with PHP CLI, then run python3 package.py twice and compare SHA-256 digests. Only module runtime files, notices and documentation enter the install ZIP.
+Run each PHP file under tools/tests with PHP CLI, then run python3 tools/package.py twice and compare SHA-256 digests. Only module runtime files, notices and documentation enter the install ZIP.
 
 Upgrading from 0.1.0 leaves any earlier file-policy additions in place. Review them against a pre-installation backup before making changes. A generic MIME type may be detected on valid PLY files. Keep the import disabled if the file policy cannot accommodate it safely.
 
