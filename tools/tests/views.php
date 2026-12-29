@@ -1,5 +1,5 @@
 <?php
-require dirname(__DIR__).'/src/Viewpoints.php';
+require dirname(__DIR__, 2).'/src/Viewpoints.php';
 use GaussianSplatViewer\Viewpoints;
 $v=['position'=>[0,0,3],'up'=>[0,1,0],'forward'=>[0,0,-2],'fov'=>60,'distance'=>3];
 if (Viewpoints::validate([$v])[0]['forward'][2]!==-1.0) throw new Exception();
